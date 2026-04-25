@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MemeMind — AI Caption Generator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="edit.css">
+</head>
+<body>
+
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="wrapper">
+    <header>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <div class="badge">✦ Powered by Groq AI ✦</div>
+      <h1>Meme<span>Mind</span></h1>
+      <p class="subtitle">Drop a situation. Pick a vibe. Get 5 fire meme captions instantly.</p>
+      <div class="meme-strip" aria-hidden="true">
+        <div class="meme-thumb">😂</div>
+        <div class="meme-thumb">💀</div>
+        <div class="meme-thumb">🔥</div>
+        <div class="meme-thumb">🤌</div>
+        <div class="meme-thumb">😤</div>
+      </div>
+    </header>
+
+    <div class="card">
+      <label for="situationInput" class="form-label">📍 Describe the Situation</label>
+      <textarea
+        id="situationInput"
+        class="situation-input"
+        placeholder="e.g. Monday morning when the alarm goes off and you have 5 minutes to get ready..."
+        maxlength="500"
+      ></textarea>
+
+      <div class="error-msg" id="errorMsg" role="alert">
+        <span>⚠️</span>
+        <span id="errorText">Please describe a situation before generating captions.</span>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <label for="toneSelect" class="form-label">🎭 Select Your Tone</label>
+        <select id="toneSelect" class="tone-select">
+          <option value="Funny">😂 Funny</option>
+          <option value="Savage">😈 Savage</option>
+          <option value="Motivational">💪 Motivational</option>
+          <option value="Sarcastic">🙄 Sarcastic</option>
+          <option value="Dark Humor">💀 Dark Humor</option>
+        </select>
+        <div class="tone-hints" id="tonePills">
+          <span class="tone-pill active" data-tone="Funny">😂 Funny</span>
+          <span class="tone-pill" data-tone="Savage">😈 Savage</span>
+          <span class="tone-pill" data-tone="Motivational">💪 Motivational</span>
+          <span class="tone-pill" data-tone="Sarcastic">🙄 Sarcastic</span>
+          <span class="tone-pill" data-tone="Dark Humor">💀 Dark</span>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="select-wrap"></div>
+        <button class="btn-generate" id="generateBtn">
+          <span class="btn-icon">⚡</span>
+          Generate Captions
+        </button>
+      </div>
+      <div style="text-align:right;">
+        <span class="groq-badge">⚡ Powered by Groq — llama-3.3-70b</span>
+      </div>
+    </div>
+
+    <div class="loading-section" id="loadingSection" aria-live="polite">
+      <div class="spinner-wrap">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-emoji" id="spinnerEmoji">🧠</div>
+      </div>
+      <p class="loading-text">Cooking captions<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span></p>
+    </div>
+
+    <div class="output-section" id="outputSection" aria-live="polite">
+      <div class="output-header">
+        <h2 class="output-title">Your Captions</h2>
+        <span class="output-count" id="outputCount">5 captions</span>
+      </div>
+      <div class="captions-grid" id="captionsGrid"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-brand">MemeMind</span>
+    AI Meme Caption Generator &nbsp;·&nbsp; Powered by Groq
+    <br />
+    <small style="opacity:0.5; margin-top:6px; display:block;">
+      Built with ❤️ &nbsp;<span class="footer-sep">|</span>&nbsp;
+      Groq API — llama-3.3-70b-versatile &nbsp;<span class="footer-sep">|</span>&nbsp; 2025
+    </small>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
